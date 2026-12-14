@@ -1,27 +1,25 @@
-# Gualberto's Tech · Dashboard financeiro demonstrativo
+# Gualberto's Tech · Dashboard financeiro
 
-Dashboard financeiro estático, responsivo e em português brasileiro, criado com HTML, CSS e JavaScript sem backend. A interface traz indicadores, evolução mensal, margem simulada, resumo por mês, movimentações ilustrativas e exportação de dados em CSV.
+Dashboard financeiro responsivo em português brasileiro, com HTML, CSS e JavaScript, sem backend.
 
-## Aviso sobre os dados
+## Indicadores e períodos
 
-**Todos os valores, percentuais, movimentações e indicadores deste projeto são fictícios e servem exclusivamente para demonstração. Eles não representam resultados financeiros reais, projeções, aconselhamento ou dados de uma empresa.** O aviso aparece de forma permanente e destacada no dashboard, e também acompanha o CSV exportado.
+A tela abre em **Hoje** e permite alternar para este mês, 3, 6 ou 12 meses. O resumo de hoje inclui uma venda empresarial de R$ 165.000, receita total de R$ 185.000, despesas de R$ 32.000 e lucro líquido de R$ 153.000 (margem de 82,7%).
+
+Os valores estão definidos localmente em `site/app.js`, sem integração com sistemas de vendas ou bancos. Para usar resultados da empresa, substitua esses registros por dados verificados ou conecte uma fonte de dados. A data usa o fuso America/Fortaleza; os registros locais não são renovados automaticamente ao mudar o dia.
+
+O gráfico de hoje e seu CSV usam saldos acumulados por horário. Os demais períodos usam totais mensais. A média histórica considera os onze meses anteriores e seus dias corridos. O mês atual inclui as movimentações de hoje.
 
 ## Visualização local
 
-Abra `site/index.html` no navegador. Não é necessário instalar dependências, configurar servidor ou conectar um backend.
+Abra `site/index.html` no navegador. Não é necessário instalar dependências.
 
 ## Publicação no GitHub Pages
 
-O workflow `.github/workflows/pages.yml` publica o conteúdo de `site/` no GitHub Pages a cada push na branch `main` e também pode ser iniciado manualmente pela aba **Actions**.
+O workflow `.github/workflows/pages.yml` publica `site/` a cada push em `main` e também pode ser iniciado pela aba Actions. Em Settings → Pages → Build and deployment, selecione GitHub Actions.
 
-Para habilitar a publicação no repositório, em **Settings → Pages → Build and deployment**, selecione **GitHub Actions** como origem. O workflow configura o artefato e o deployment sem instalar dependências.
+## Arquivos
 
-## Estrutura
-
-```text
-site/
-  index.html   # Dashboard e conteúdo acessível
-  styles.css   # Tema escuro responsivo
-  app.js       # Dados demonstrativos, filtros, gráficos e exportação CSV
-.github/workflows/pages.yml
-```
+- `site/index.html`: estrutura do dashboard.
+- `site/styles.css`: tema e estilos responsivos.
+- `site/app.js`: registros locais, filtros, gráficos e exportação CSV.
