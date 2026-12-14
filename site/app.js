@@ -21,7 +21,16 @@ function updateMetrics() {
   document.querySelector('[data-metric="expenses"]').textContent = currency(expenses);
   document.querySelector('[data-metric="profit"]').textContent = currency(profit);
   document.querySelector('[data-metric="average"]').textContent = currency(revenue / entries.length);
+  document.querySelector('[data-average-period]').textContent = `● ${entries.length} meses`;
   document.querySelector('[data-chart-total]').textContent = currency(revenue);
+  const margin = profit / revenue * 100;
+  const marginValue = margin.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  document.querySelector('[data-margin-value]').textContent = marginValue;
+  document.querySelector('[data-margin]').textContent = percent(margin);
+  document.querySelector('[data-expense-share]').textContent = percent(100 - margin);
+  document.querySelector('.donut').setAttribute('aria-label', `Margem de lucro simulada: ${marginValue} por cento`);
+  const circumference = 2 * Math.PI * 78;
+  document.querySelector('.donut-progress').style.strokeDasharray = `${(circumference * margin / 100).toFixed(1)} ${circumference.toFixed(1)}`;
   renderChart(entries);
   renderTable(entries);
 }
